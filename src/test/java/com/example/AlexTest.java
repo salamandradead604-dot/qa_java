@@ -21,8 +21,8 @@ public class AlexTest {
     @Test
     public void testGetFriends() throws Exception {
         Alex alex = new Alex(felineMock);
-        List<String> expectedFriends = List.of("Марти", "Глория", "Мелман");
-        Assert.assertEquals(expectedFriends, alex.getFriends());
+        List<String> expected = List.of("Марти", "Глория", "Мелман");
+        Assert.assertEquals(expected, alex.getFriends());
     }
 
     @Test

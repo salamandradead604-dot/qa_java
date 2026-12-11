@@ -3,15 +3,13 @@ package com.example;
 import java.util.List;
 
 public class Lion {
-
     private boolean hasMane;
-    private final Feline feline; // Добавили private final (инкапсуляция)
+    private final Feline feline; // Инъекция зависимости
 
-    // Внедряем зависимость Feline через конструктор
     public Lion(String sex, Feline feline) throws Exception {
         this.feline = feline;
 
-        // Используем switch вместо if-else (теория 5 спринта)
+        // Используем switch со строками, как в теории 5 спринта
         switch (sex) {
             case "Самец":
                 hasMane = true;
@@ -20,7 +18,7 @@ public class Lion {
                 hasMane = false;
                 break;
             default:
-                // Оставляем текст ошибки как в заготовке
+                // Оставил опечатку как в заготовке
                 throw new Exception("Используйте допустимые значения пола животного - самей или самка");
         }
     }

@@ -5,7 +5,6 @@ import org.junit.Test;
 import java.util.List;
 
 public class FelineTest {
-
     @Test
     public void testEatMeat() throws Exception {
         Feline feline = new Feline();

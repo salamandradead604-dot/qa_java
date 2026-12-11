@@ -3,8 +3,7 @@ package com.example;
 import java.util.List;
 
 public class Cat {
-
-    private final Predator predator; // Добавили private final
+    private final Predator predator; // Сделали приватным, как учили
 
     public Cat(Feline feline) {
         this.predator = feline;

@@ -10,7 +10,6 @@ import java.util.List;
 
 @RunWith(MockitoJUnitRunner.class)
 public class LionTest {
-
     @Mock
     private Feline felineMock;
 
@@ -24,9 +23,11 @@ public class LionTest {
     @Test
     public void testGetFood() throws Exception {
         Lion lion = new Lion("Самец", felineMock);
-        List<String> expectedFood = List.of("Животные", "Птицы", "Рыба");
-        Mockito.when(felineMock.getFood("Хищник")).thenReturn(expectedFood);
-        Assert.assertEquals(expectedFood, lion.getFood());
+        List<String> food = List.of("Животные", "Птицы", "Рыба");
+
+        Mockito.when(felineMock.getFood("Хищник")).thenReturn(food);
+
+        Assert.assertEquals(food, lion.getFood());
     }
 
     @Test(expected = Exception.class)

@@ -4,7 +4,6 @@ import org.junit.Assert;
 import org.junit.Test;
 
 public class AnimalTest {
-
     @Test
     public void testGetFamily() {
         Animal animal = new Animal();
