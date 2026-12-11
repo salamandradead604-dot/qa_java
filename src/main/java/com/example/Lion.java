@@ -3,20 +3,25 @@ package com.example;
 import java.util.List;
 
 public class Lion {
+    private boolean hasMane;
+    private final Feline feline; // Инъекция зависимости
 
-    boolean hasMane;
+    public Lion(String sex, Feline feline) throws Exception {
+        this.feline = feline;
 
-    public Lion(String sex) throws Exception {
-        if ("Самец".equals(sex)) {
-            hasMane = true;
-        } else if ("Самка".equals(sex)) {
-            hasMane = false;
-        } else {
-            throw new Exception("Используйте допустимые значения пола животного - самей или самка");
+        // Используем switch со строками, как в теории 5 спринта
+        switch (sex) {
+            case "Самец":
+                hasMane = true;
+                break;
+            case "Самка":
+                hasMane = false;
+                break;
+            default:
+                // Оставил опечатку как в заготовке
+                throw new Exception("Используйте допустимые значения пола животного - самей или самка");
         }
     }
-
-    Feline feline = new Feline();
 
     public int getKittens() {
         return feline.getKittens();
