@@ -4,19 +4,26 @@ import java.util.List;
 
 public class Lion {
 
-    boolean hasMane;
+    private boolean hasMane;
+    private final Feline feline; // Добавили private final (инкапсуляция)
 
-    public Lion(String sex) throws Exception {
-        if ("Самец".equals(sex)) {
-            hasMane = true;
-        } else if ("Самка".equals(sex)) {
-            hasMane = false;
-        } else {
-            throw new Exception("Используйте допустимые значения пола животного - самей или самка");
+    // Внедряем зависимость Feline через конструктор
+    public Lion(String sex, Feline feline) throws Exception {
+        this.feline = feline;
+
+        // Используем switch вместо if-else (теория 5 спринта)
+        switch (sex) {
+            case "Самец":
+                hasMane = true;
+                break;
+            case "Самка":
+                hasMane = false;
+                break;
+            default:
+                // Оставляем текст ошибки как в заготовке
+                throw new Exception("Используйте допустимые значения пола животного - самей или самка");
         }
     }
-
-    Feline feline = new Feline();
 
     public int getKittens() {
         return feline.getKittens();
